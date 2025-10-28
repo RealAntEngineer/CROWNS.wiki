@@ -83,16 +83,15 @@
       <tr><td>6</td><td>Signed exponent (shifted domain: -16 → +47)</td><td>2⁻¹⁶ → 2⁴⁷</td></tr>
     </tbody>
   </table>
-
+  <p> and with the classical float representation <code>value = (1 + mantissa / 4) * 2^(exponent)</code></p>
   <h3>Value Representation</h3>
-  <p><code>value = (1 + mantissa / 4) * 2^(exponent)</code></p>
   <p>With our stored exponent representation, the stored 6-bit exponent is <code>E_stored</code> in 0..63 and the actual exponent is <code>E = E_stored - 16</code>.</p>
 
-  <h3>Bit Layout Example</h3>
-  <pre><code class="monosmall">[ EEEEEE MM ]
-^      ^^^^^^  ^^^
-|      |        '-- 2-bit mantissa (0..3) -> 1.00, 1.25, 1.50, 1.75
-|      '-- 6-bit stored exponent (0..63) -> actual exponent = stored - 16 (-16..47)
+  <h3>Bit Layout</h3>
+  <pre><code class="monosmall">
+[EEEEEE MM]
+ |      |-- 2-bit mantissa (0–3 → 1.0–1.75)
+ |------|   6-bit exponent (0–63 → -16 to +47) 
 </code></pre>
 
   <h3>Encoding Example</h3>
@@ -151,16 +150,6 @@
 
   <p>This provides smooth scaling for material strength and structural stability without excessive memory usage.</p>
 
-  <hr/>
-
-  <h2>🌍 Biome Temperature Mapping</h2>
-  <p>Biome temperatures are loaded from:</p>
-
-  <pre><code class="monosmall">data/&lt;modid&gt;/float_map/biomes/temperatures.json</code></pre>
-
-  <p>They define the <strong>base environmental temperature</strong> for each biome. This value acts as the thermal equilibrium point when no block-level data is present (e.g., air or unloaded sections).</p>
-
-  <hr/>
 
   <h2>⚙️ Summary Table</h2>
 
@@ -256,7 +245,7 @@ Simulation Engine
   </ul>
 
   <footer>
-    <div class="small">Last updated: October 2025 — Author: Rae</div>
+    <div class="small">Last updated: October 2025 — Author: Real Ant Engineer</div>
   </footer>
 </body>
 </html>
