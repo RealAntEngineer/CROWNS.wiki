@@ -1,8 +1,6 @@
 <html lang="en">
 </head>
 <body>
-
-  <h1>🌡️ Temperature, Conduction, and Resilience Data System</h1>
   <p>This page explains how temperature-related data is defined, stored, and encoded for blocks, fluids, and biomes in the mod.</p>
   <hr/>
 
