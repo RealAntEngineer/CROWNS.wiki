@@ -10,13 +10,13 @@ Each type of data (temperature, conduction, resilience) is stored in a **datapac
 
 | Data Type | Registry | Path |
 |------------|-----------|------|
-| Block Temperature | `Registries.BLOCK` | `data/<modid>/float_map/blocks/temperatures.json` |
-| Block Conduction | `Registries.BLOCK` | `data/<modid>/float_map/blocks/conduction.json` |
-| Block Resilience | `Registries.BLOCK` | `data/<modid>/float_map/blocks/resilience.json` |
-| Fluid Temperature | `Registries.FLUID` | `data/<modid>/float_map/fluids/temperatures.json` |
-| Fluid Conduction | `Registries.FLUID` | `data/<modid>/float_map/fluids/conduction.json` |
-| Fluid Resilience | `Registries.FLUID` | `data/<modid>/float_map/fluids/resilience.json` |
-| Biome Temperature | `Registries.BIOME` | `data/<modid>/float_map/biomes/temperatures.json` |
+| Block Temperature | `Registries.BLOCK` | `data/crowns/float_map/blocks/temperatures.json` |
+| Block Conduction | `Registries.BLOCK` | `data/crowns/float_map/blocks/conduction.json` |
+| Block Resilience | `Registries.BLOCK` | `data/crowns/float_map/blocks/resilience.json` |
+| Fluid Temperature | `Registries.FLUID` | `data/crowns/float_map/fluids/temperatures.json` |
+| Fluid Conduction | `Registries.FLUID` | `data/crowns/float_map/fluids/conduction.json` |
+| Fluid Resilience | `Registries.FLUID` | `data/crowns/float_map/fluids/resilience.json` |
+| Biome Temperature | `Registries.BIOME` | `data/crowns/float_map/biomes/temperatures.json` |
 
 These are all handled by instances of [`FloatMapDataLoader`](../path/to/FloatMapDataLoader.java):
 
