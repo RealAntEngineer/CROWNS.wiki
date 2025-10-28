@@ -20,20 +20,23 @@ Each type of data (temperature, conduction, resilience) is stored in a **datapac
 
 These are all handled by instances of [`FloatMapDataLoader`](../path/to/FloatMapDataLoader.java):
 
-🧊 Section-Level Data Storage
-
-Each chunk section (16×16×16 blocks) stores local physical values for:
-
-Temperature
-
-Conduction coefficient
-
-Resilience
-
-Each value type uses a dedicated data layer class optimized for storage and serialization.
-
 <html>
 <body>
+<!--StartFragment--><h2 data-start="2346" data-end="2378">🧊 Section-Level Data Storage</h2>
+<p data-start="2380" data-end="2454">Each chunk section (16×16×16 blocks) stores <strong data-start="2424" data-end="2449">local physical values</strong> for:</p>
+<ul data-start="2455" data-end="2506">
+<li data-start="2455" data-end="2468">
+<p data-start="2457" data-end="2468">Temperature</p>
+</li>
+<li data-start="2469" data-end="2493">
+<p data-start="2471" data-end="2493">Conduction coefficient</p>
+</li>
+<li data-start="2494" data-end="2506">
+<p data-start="2496" data-end="2506">Resilience</p>
+</li>
+</ul>
+<p data-start="2508" data-end="2598">Each value type uses a dedicated data layer class optimized for storage and serialization.</p>
+<hr data-start="2600" data-end="2603">
 <h2 data-start="2605" data-end="2634">🌡️ <code data-start="2612" data-end="2634">TemperatureDataLayer</code></h2>
 <h3 data-start="2636" data-end="2647">Purpose</h3>
 <p data-start="2648" data-end="2691">Stores temperature per block in <strong data-start="2680" data-end="2690">Kelvin</strong>.</p>
@@ -57,6 +60,19 @@ Encoding | stored = Integer.MAX_VALUE + (int)(temperature * 1e5f)
 Decoding | temperature = (stored - Integer.MAX_VALUE) / 1e5f
 
 </div></div>
-<p data-start="3327" data-end="3430">This representation ensures extremely fine precision for physical simulation while remaining efficient.</p>
+<p data-start="3327" data-end="3430">This representation ensures extremely fine precision for physical simulation while remaining efficient.</p><!--EndFragment-->
+</body>
+</html>
+
+<html>
+<body>
+<!--StartFragment--><html><head></head><body>
+Property | Value
+-- | --
+Range | ~0 K → ~8000 K
+Precision | 0.00001 K
+Storage | 4 bytes per block
+
+</body></html><!--EndFragment-->
 </body>
 </html>
