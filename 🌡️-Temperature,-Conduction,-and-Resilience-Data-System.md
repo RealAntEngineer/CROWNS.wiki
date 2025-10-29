@@ -24,7 +24,7 @@
 
   <p>All of these are handled by instances of the <strong><a href="../Formic-API-FloatMap-Data-Loader">FloatMap Data Loader</a></strong> from the <em>Formic API</em>.</p>
 
-  <h2>🧩 Example JSON (Datapack)</h2>
+  <h3>🧩 Example JSON (Datapack)</h3>
 
   <pre><code class="monosmall">{
   "replace": false,
@@ -54,8 +54,6 @@
     <li>Resilience</li>
   </ul>
   <p>Each value type uses a dedicated data layer class optimized for storage and serialization.</p>
-
-  <h2>⚙️ Summary Table</h2>
   <table>
     <thead><tr><th>Layer</th><th>Type</th><th>Storage</th><th>Precision</th><th>Value Range</th><th>Purpose</th></tr></thead>
     <tbody>
