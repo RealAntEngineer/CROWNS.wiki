@@ -24,6 +24,27 @@
 
   <p>These are all handled by instances of <code>FloatMapDataLoader</code>:</p>
 
+ <h2>🧩 Example JSON (Datapack)</h2>
+
+  <pre><code class="monosmall">{
+  "replace": false,
+  "values": {
+    "#minecraft:stone_ore_replaceables": 295.15,
+    "minecraft:lava": 4000.0,
+    "minecraft:water": 293.15
+  }
+}</code></pre>
+
+  <p><strong>Explanation</strong></p>
+  <ul>
+    <li><code>#</code> before a name means it’s a <strong>tag reference</strong>.</li>
+    <li>Plain names are <strong>direct registry entries</strong>.</li>
+    <li>The <code>"replace"</code> field determines whether to overwrite or merge with existing datapack values.</li>
+  </ul>
+  <p>Each file follows this same format for temperatures, conduction, and resilience.</p>
+
+  <hr/>
+
   <h2>🧊 Section-Level Data Storage</h2>
   <p>Each chunk section (16×16×16 blocks) stores <strong>local physical values</strong> for:</p>
   <ul>
@@ -32,6 +53,17 @@
     <li>Resilience</li>
   </ul>
   <p>Each value type uses a dedicated data layer class optimized for storage and serialization.</p>
+
+  <h2>🧮 Bitwise Encoding Summary</h2>
+
+  <table>
+    <thead><tr><th>Layer</th><th>Operation</th><th>Bit Layout</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td>Temperature</td><td><code>int (scaled)</code></td><td>[32 bits]</td><td>High-precision fixed-point encoding</td></tr>
+      <tr><td>Conduction</td><td><code>byte</code></td><td>[6 exponent][2 mantissa]</td><td>Logarithmic storage via mini-float</td></tr>
+      <tr><td>Resilience</td><td><code>byte</code></td><td>signed linear</td><td>Linearly scaled 0–1</td></tr>
+    </tbody>
+  </table>
 
   <hr/>
 
@@ -164,85 +196,11 @@
 
   <hr/>
 
-  <h2>🧩 Example JSON (Datapack)</h2>
+ 
 
-  <pre><code class="monosmall">{
-  "replace": false,
-  "values": {
-    "#minecraft:stone_ore_replaceables": 295.15,
-    "minecraft:lava": 4000.0,
-    "minecraft:water": 293.15
-  }
-}</code></pre>
 
-  <p><strong>Explanation</strong></p>
-  <ul>
-    <li><code>#</code> before a name means it’s a <strong>tag reference</strong>.</li>
-    <li>Plain names are <strong>direct registry entries</strong>.</li>
-    <li>The <code>"replace"</code> field determines whether to overwrite or merge with existing datapack values.</li>
-  </ul>
-  <p>Each file follows this same format for temperatures, conduction, and resilience.</p>
 
   <hr/>
-
-  <h2>🧮 Bitwise Encoding Summary</h2>
-
-  <table>
-    <thead><tr><th>Layer</th><th>Operation</th><th>Bit Layout</th><th>Description</th></tr></thead>
-    <tbody>
-      <tr><td>Temperature</td><td><code>int (scaled)</code></td><td>[32 bits]</td><td>High-precision fixed-point encoding</td></tr>
-      <tr><td>Conduction</td><td><code>byte</code></td><td>[6 exponent][2 mantissa]</td><td>Logarithmic storage via mini-float</td></tr>
-      <tr><td>Resilience</td><td><code>byte</code></td><td>signed linear</td><td>Linearly scaled 0–1</td></tr>
-    </tbody>
-  </table>
-
-  <hr/>
-
-  <h2>🧭 Example Conversion (Conduction)</h2>
-
-  <table>
-    <thead><tr><th>Step</th><th>Example</th><th>Result</th></tr></thead>
-    <tbody>
-      <tr>
-        <td>Encode</td>
-        <td>Mantissa = 2, Exponent = 40</td>
-        <td><code>value = (1.5) × 2^(40-16) = 1.5 × 2^24 = 25,165,824</code></td>
-      </tr>
-      <tr>
-        <td>Decode</td>
-        <td>Byte = <code>0b10101010</code></td>
-        <td>Mantissa = 2, Exponent = 42 → <code>1.5 × 2^(42-16)</code></td>
-      </tr>
-    </tbody>
-  </table>
-
-  <hr/>
-
-  <h2>🧩 System Overview</h2>
-
-  <p class="small">Flow: datapack JSON → FloatMapDataLoader → registry mapping → per-section data → simulation engine</p>
-
-  <pre><code class="monosmall">Datapack JSON
-    ↓
-FloatMapDataLoader
-    ↓
-Block/Fluid/Biome Registry
-    ↓
-DataLayer Storage (per-chunk-section)
-    ↓
-Simulation Engine
-</code></pre>
-
-  <hr/>
-
-  <h2>📘 Notes</h2>
-  <ul>
-    <li>All float map data supports both <strong>tags</strong> and <strong>direct registry names</strong>.</li>
-    <li><code>"replace": true</code> fully overrides lower-priority datapacks.</li>
-    <li>The system synchronizes across <strong>server and client</strong> for multiplayer consistency.</li>
-    <li>Temperature is measured in <strong>Kelvin</strong>.</li>
-    <li>Conduction and resilience are <strong>dimensionless</strong> simulation parameters.</li>
-  </ul>
 
   <footer>
     <div class="small">Last updated: October 2025 — Author: Real Ant Engineer</div>
