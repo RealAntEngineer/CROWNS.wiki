@@ -3,7 +3,18 @@
 <body>
   <p>This page explains how temperature-related data is defined, stored, and encoded for blocks, fluids, and biomes in the mod.</p>
   <hr/>
+ <h2>⚙️ Summary Table</h2>
 
+  <table>
+    <thead><tr><th>Layer</th><th>Type</th><th>Storage</th><th>Precision</th><th>Value Range</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td><code>TemperatureDataLayer</code></td><td><code>int</code></td><td>4 bytes</td><td>1e-5 K</td><td>0–~8000 K</td><td>Absolute temperature</td></tr>
+      <tr><td><code>ConductionDataLayer</code></td><td>custom 8-bit mini-float</td><td>1 byte</td><td>~10% relative</td><td>2⁻¹⁶–2⁴⁷</td><td>Thermal conductivity</td></tr>
+      <tr><td><code>ResilienceDataLayer</code></td><td>byte</td><td>1 byte</td><td>1/255</td><td>0–1</td><td>Temperature Loss/Gained</td></tr>
+    </tbody>
+  </table>
+
+  <hr/>
   <h2>📂 Datapack Locations</h2>
   <p>Each type of data (temperature, conduction, resilience) is stored in a datapack under the following addresses:</p>
 
@@ -53,17 +64,6 @@
     <li>Resilience</li>
   </ul>
   <p>Each value type uses a dedicated data layer class optimized for storage and serialization.</p>
-
-  <h2>🧮 Bitwise Encoding Summary</h2>
-
-  <table>
-    <thead><tr><th>Layer</th><th>Operation</th><th>Bit Layout</th><th>Description</th></tr></thead>
-    <tbody>
-      <tr><td>Temperature</td><td><code>int (scaled)</code></td><td>[32 bits]</td><td>High-precision fixed-point encoding</td></tr>
-      <tr><td>Conduction</td><td><code>byte</code></td><td>[6 exponent][2 mantissa]</td><td>Logarithmic storage via mini-float</td></tr>
-      <tr><td>Resilience</td><td><code>byte</code></td><td>signed linear</td><td>Linearly scaled 0–1</td></tr>
-    </tbody>
-  </table>
 
   <hr/>
 
@@ -179,28 +179,6 @@
       <tr><td>Storage</td><td>1 byte per block</td></tr>
     </tbody>
   </table>
-
-  <p>This provides smooth scaling for material strength and structural stability without excessive memory usage.</p>
-
-
-  <h2>⚙️ Summary Table</h2>
-
-  <table>
-    <thead><tr><th>Layer</th><th>Type</th><th>Storage</th><th>Precision</th><th>Value Range</th><th>Purpose</th></tr></thead>
-    <tbody>
-      <tr><td><code>TemperatureDataLayer</code></td><td><code>int</code></td><td>4 bytes</td><td>1e-5 K</td><td>0–~8000 K</td><td>Absolute temperature</td></tr>
-      <tr><td><code>ConductionDataLayer</code></td><td>custom 8-bit mini-float</td><td>1 byte</td><td>~10% relative</td><td>2⁻¹⁶–2⁴⁷</td><td>Thermal conductivity</td></tr>
-      <tr><td><code>ResilienceDataLayer</code></td><td>byte</td><td>1 byte</td><td>1/255</td><td>0–1</td><td>Material resilience</td></tr>
-    </tbody>
-  </table>
-
-  <hr/>
-
- 
-
-
-
-  <hr/>
 
   <footer>
     <div class="small">Last updated: October 2025 — Author: Real Ant Engineer</div>
