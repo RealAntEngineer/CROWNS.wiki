@@ -1,18 +1,7 @@
 <html lang="en">
 </head>
 <body>
-  <p>This page explains how temperature-related data is defined, stored, and encoded for blocks, fluids, and biomes in the mod.</p>
-  <hr/>
- <h2>⚙️ Summary Table</h2>
-
-  <table>
-    <thead><tr><th>Layer</th><th>Type</th><th>Storage</th><th>Precision</th><th>Value Range</th><th>Purpose</th></tr></thead>
-    <tbody>
-      <tr><td><code>TemperatureDataLayer</code></td><td><code>int</code></td><td>4 bytes</td><td>1e-5 K</td><td>0–~8000 K</td><td>Absolute temperature</td></tr>
-      <tr><td><code>ConductionDataLayer</code></td><td>custom 8-bit mini-float</td><td>1 byte</td><td>~10% relative</td><td>2⁻¹⁶–2⁴⁷</td><td>Thermal conductivity</td></tr>
-      <tr><td><code>ResilienceDataLayer</code></td><td>byte</td><td>1 byte</td><td>1/255</td><td>0–1</td><td>Temperature Loss/Gained</td></tr>
-    </tbody>
-  </table>
+  <p>This page explains how temperature-related data is defined, stored, and encoded for blocks, fluids, and biomes in the mod.</p> 
 
   <hr/>
   <h2>📂 Datapack Locations</h2>
@@ -52,7 +41,7 @@
     <li>Plain names are <strong>direct registry entries</strong>.</li>
     <li>The <code>"replace"</code> field determines whether to overwrite or merge with existing datapack values.</li>
   </ul>
-  <p>Each file follows this same format for temperatures, conduction, and resilience.</p>
+  <p>Each file follows this same format for temperatures, conduction, and resilience. But pay attention to the precision, as they are not stored as floats the value will get truncated</p>
 
   <hr/>
 
@@ -64,7 +53,16 @@
     <li>Resilience</li>
   </ul>
   <p>Each value type uses a dedicated data layer class optimized for storage and serialization.</p>
+<h2>⚙️ Summary Table</h2>
 
+  <table>
+    <thead><tr><th>Layer</th><th>Type</th><th>Storage</th><th>Precision</th><th>Value Range</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td><code>TemperatureDataLayer</code></td><td><code>int</code></td><td>4 bytes</td><td>1e-5 K</td><td>0–~8000 K</td><td>Absolute temperature</td></tr>
+      <tr><td><code>ConductionDataLayer</code></td><td>custom 8-bit mini-float</td><td>1 byte</td><td>~10% relative</td><td>2⁻¹⁶–2⁴⁷</td><td>Thermal conductivity</td></tr>
+      <tr><td><code>ResilienceDataLayer</code></td><td>byte</td><td>1 byte</td><td>1/255</td><td>0–1</td><td>Temperature Loss/Gained</td></tr>
+    </tbody>
+  </table>
   <hr/>
 
   <h2 id="temperature">🌡️ <code>TemperatureDataLayer</code></h2>
