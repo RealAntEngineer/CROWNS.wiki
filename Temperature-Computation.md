@@ -15,7 +15,7 @@ Temperature is only computed for sections (16×16×16 blocks) within a
 <code>IHaveTemperature</code>.
 </p>
 
-Each active section contains three data layers ([more detail here](./Temperature,-Conduction,-and-Resilience-Data-System)):
+Each active section contains three data layers ([more detail here](./Temperature-Data-System)):
 
 <ul>
   <li><code>TemperatureDataLayer</code> — stores local and default temperatures.</li>
