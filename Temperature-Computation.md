@@ -94,21 +94,11 @@ The resulting temperature is then clamped to the valid range:
 
 <hr />
 
-<h2>♻️ Section Dirty Tracking</h2>
+<h2>♻️ Dirty Section Tracking</h2>
 
 <p>
 If a block’s temperature changes significantly (ΔT &gt; 1e−3), the section is marked as
-<code>dirty</code> and all its boundary neighbors are also flagged for updates:
-</p>
-
-<pre><code>if (Mth.abs(selfTemp - newTemp) > 1e-3f) {
-    data.setDirty(packedSection);
-    // also mark adjacent sections dirty if boundary cells changed
-}
-</code></pre>
-
-<p>
-Otherwise, the section is marked as <code>clean</code> (no change this tick) and will not be ticked next time.
+<code>dirty</code> and all its boundary neighbors are also flagged for updates otherwise, the section is marked as <code>clean</code> (no change this tick) and will not be ticked next time.
 </p>
 
 <hr />
