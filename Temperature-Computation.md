@@ -124,5 +124,3 @@ their section to always remain dirty (ticked every update).
 <ul>
   The numerical scheme stability depends heavily on the choice of <code>DT</code> and <code>CAPACITY</code> — lowering capacity can cause oscillations.
 </ul>
-
-<p><em>Implemented in <code>TemperatureTicker</code> and data layers under <code>com.rae.crowns.content.fields.temperature</code>.</em></p>
