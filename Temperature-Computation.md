@@ -7,7 +7,7 @@ finite-difference heat diffusion model.
 
 <hr />
 
-<h2>📦 Section-Level Simulation</h2>
+<h2>📦 Data Used</h2>
 
 <p>
 Temperature is only computed for sections (16×16×16 blocks) within a
