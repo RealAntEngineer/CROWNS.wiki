@@ -122,9 +122,7 @@ their section to always remain dirty (ticked every update).
 <h2>🧊 Notes</h2>
 
 <ul>
-  <li>Cross-section flux continuity ensures seamless diffusion across chunk boundaries.</li>
-  <li>The numerical scheme is stable for reasonable conductivity and resilience values.</li>
-  <li>Stability depends heavily on the choice of <code>DT</code> and <code>CAPACITY</code> — lowering capacity can cause oscillations.</li>
+  The numerical scheme stability depends heavily on the choice of <code>DT</code> and <code>CAPACITY</code> — lowering capacity can cause oscillations.
 </ul>
 
 <p><em>Implemented in <code>TemperatureTicker</code> and data layers under <code>com.rae.crowns.content.fields.temperature</code>.</em></p>
