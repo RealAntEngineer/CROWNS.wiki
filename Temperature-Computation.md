@@ -8,7 +8,7 @@ This page explains how temperature computation is handled in the mod. The simula
 
 Temperature is only computed for sections (16×16×16 blocks) within a 16-block radius around `BlockEntity` instances implementing `IHaveTemperature`.
 
-Each active section relies on four data layers ([more detail here](../Temperature-Data-System)):
+Each active section relies on four data layers ([more detail here](./Temperature-Data-System)):
 
 - `TemperatureDataLayer` — stores current and default temperatures.
 - `ConductionDataLayer` — stores thermal conductivity (how fast heat diffuses).
