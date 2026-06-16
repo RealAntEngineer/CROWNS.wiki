@@ -1,4 +1,4 @@
 Welcome to the CROWNS wiki!
 
 
-[Temperature system](./temperature_computation)
+[Temperature system](./Temperature_Computation)
